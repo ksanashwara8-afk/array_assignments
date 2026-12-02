@@ -1,7 +1,7 @@
 const r = require("raylib");
 const m = require("./math");
 
-function setup() {
+const setup = () => {
     const WIDTH = 400;
     const HEIGHT = 400;
     const FPS = 50;
@@ -27,36 +27,33 @@ function setup() {
         gap,
         scaleFactor,
     };
-}
+};
 
-function createBar(n, width, height, gap, data, scaleFactor) {
+const createBar = (n, width, height, gap, data, scaleFactor) => {
     const x = (width + gap) * n;
     const y = height - data[n] / scaleFactor;
     return { x, y, width, height };
-}
+};
 
-function drawRect(bar, color) {
+const drawRect = (bar, color) => {
     r.DrawRectangleRec(bar, color);
-}
+};
 
-function drawBar(n, world) {
-    const barToDraw = createBar(
-        n,
-        world.barWidth,
-        world.HEIGHT,
-        world.gap,
-        world.data,
-        world.scaleFactor,
-    );
+const drawBar = (n, world) => {
+    const { barWidth, HEIGHT, gap, data, scaleFactor } = world;
+
+    const barToDraw = createBar(n, barWidth, HEIGHT, gap, data, scaleFactor);
+
     drawRect(barToDraw, r.DARKBLUE);
-}
+};
 
-function drawAvgLine(w, color) {
+const drawAvgLine = (w, color) => {
     const scaledAvg = m.calcAvg(w.data, w.HEIGHT, w.noOfBars, w.scaleFactor);
-    r.DrawLine(0, scaledAvg, w.WIDTH, scaledAvg, color);
-}
 
-function draw(world) {
+    r.DrawLine(0, scaledAvg, w.WIDTH, scaledAvg, color);
+};
+
+const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.RAYWHITE);
 
@@ -66,22 +63,22 @@ function draw(world) {
     drawAvgLine(world, r.RED);
 
     r.EndDrawing();
-}
+};
 
-function loop(world) {
+const loop = (world) => {
     while (!r.WindowShouldClose()) {
         draw(world);
     }
-}
+};
 
-function teardown() {
+const teardown = () => {
     r.CloseWindow();
-}
+};
 
-function main() {
+const main = () => {
     const world = setup();
     loop(world);
     teardown();
-}
+};
 
 main();
